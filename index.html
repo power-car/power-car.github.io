@@ -26,6 +26,30 @@
     
     
     <style>
+        /* Keep video in HTML. The SVG defines the full figure height, including the labels below the movie. */
+        #method .method-diagram {
+            position: relative;
+            isolation: isolate;
+        }
+        #method .method-diagram > video,
+        #method .method-diagram > img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2400 / 748;
+            object-fit: contain;
+            pointer-events: none;
+        }
+        #method .paper-method-art {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: auto;
+        }
         #bibtex-code {
             display: block;
             white-space: normal;
@@ -262,35 +286,38 @@
             </div>
 
             <figure class="method-figure paper-method-figure" aria-labelledby="method-overview-caption">
-                <svg class="paper-method-art" viewBox="0 0 100 35.8" role="img" aria-labelledby="method-overview-title method-overview-description">
-                    <title id="method-overview-title">PowerCAR method overview — Figure 3</title>
-                    <desc id="method-overview-description">An input shape passes through a LitePT encoder. Random interior and exterior sites receive positional encodings. Cross-attention and self-attention layers feed site and weight predictors, defining a power diagram whose interior cells yield the output convex parts.</desc>
-                    <image class="method-art-still" data-pc-href="180" width="100" height="31.18399"/>
-                    <foreignObject class="method-art-rotation" width="100" height="31.18399"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%"><video class="pc-loop-video" muted playsinline loop preload="none" data-pc-src="181" data-pc-poster="180" style="display:block;width:100%;height:100%;object-fit:contain" aria-label="Animated PowerCAR method overview"></video></div></foreignObject>
-                    <g fill="#111" font-family="Georgia, serif" text-anchor="middle" dominant-baseline="central">
-                        <text x="5.6" y="12.98399" font-size="1.5">Input Shape</text>
-                        <text x="5.6" y="14.98399" font-size="1.1">Mesh, Point Cloud</text>
-                        <text x="5" y="32.68399" font-size="1.25">Random <tspan fill="#dc3232">Interior</tspan></text>
-                        <text x="5" y="34.18399" font-size="1.25">and <tspan fill="#497fd5">Exterior</tspan> Sites</text>
-                        <text x="17.3" y="5.68399" font-size="1.25">LitePT</text>
-                        <text x="17.3" y="7.28399" font-size="1.25">Encoder</text>
-                        <text x="17.5" y="20.98399" font-size="1.25">Positional</text>
-                        <text x="17.5" y="22.58399" font-size="1.25">Encoding</text>
-                        <text x="26.5" y="4.78399" font-size="1.25">K, V</text>
-                        <text x="26.5" y="19.88399" font-size="1.25">Q</text>
-                        <text x="29.9" y="1.78399" font-size="1.25">× N<tspan baseline-shift="sub" font-size=".8">c</tspan></text>
-                        <text x="39" y="1.78399" font-size="1.25">× N<tspan baseline-shift="sub" font-size=".8">s</tspan></text>
-                        <text x="49.05" y="7.28399" font-size="1.25">Site Predictor</text>
-                        <text x="49.05" y="23.98399" font-size="1.25">Weight</text>
-                        <text x="49.05" y="25.58399" font-size="1.25">Predictor</text>
-                        <text x="29.9" y="15.73399" font-size="1.25" transform="rotate(90 29.9 15.73399)">CA Layers</text>
-                        <text x="39" y="15.83399" font-size="1.25" transform="rotate(90 39 15.83399)">SA Layers</text>
-                        <text x="74.95" y="14.93399" font-size="1.25" transform="rotate(90 74.95 14.93399)">Surface Extraction</text>
-                        <text x="34.45" y="33.18399" font-size="1.5">PowerCAR Decoder</text>
-                        <text x="60.75" y="33.18399" font-size="1.5">Power Diagram</text>
-                        <text x="88.75" y="33.18399" font-size="1.5">Output Convexes</text>
-                    </g>
-                </svg>
+                <div class="method-diagram">
+                    <video class="pc-loop-video" muted playsinline loop preload="none" width="2400" height="748"
+                           data-pc-src="181" data-pc-poster="180" aria-hidden="true"></video>
+                    <img class="pc-motion-still" data-pc-src="180" width="2400" height="748" alt="">
+                    <svg class="paper-method-art" width="1000" height="358" viewBox="0 0 100 35.8" role="img" aria-labelledby="method-overview-title method-overview-description">
+                        <title id="method-overview-title">PowerCAR method overview — Figure 3</title>
+                        <desc id="method-overview-description">An input shape passes through a LitePT encoder. Random interior and exterior sites receive positional encodings. Cross-attention and self-attention layers feed site and weight predictors, defining a power diagram whose interior cells yield the output convex parts.</desc>
+                        <g fill="#111" font-family="Georgia, serif" text-anchor="middle" dominant-baseline="central">
+                            <text x="5.6" y="12.98399" font-size="1.5">Input Shape</text>
+                            <text x="5.6" y="14.98399" font-size="1.1">Mesh, Point Cloud</text>
+                            <text x="5" y="32.68399" font-size="1.25">Random <tspan fill="#dc3232">Interior</tspan></text>
+                            <text x="5" y="34.18399" font-size="1.25">and <tspan fill="#497fd5">Exterior</tspan> Sites</text>
+                            <text x="17.3" y="5.68399" font-size="1.25">LitePT</text>
+                            <text x="17.3" y="7.28399" font-size="1.25">Encoder</text>
+                            <text x="17.5" y="20.98399" font-size="1.25">Positional</text>
+                            <text x="17.5" y="22.58399" font-size="1.25">Encoding</text>
+                            <text x="26.5" y="4.78399" font-size="1.25">K, V</text>
+                            <text x="26.5" y="19.88399" font-size="1.25">Q</text>
+                            <text x="29.9" y="1.78399" font-size="1.25">× N<tspan baseline-shift="sub" font-size=".8">c</tspan></text>
+                            <text x="39" y="1.78399" font-size="1.25">× N<tspan baseline-shift="sub" font-size=".8">s</tspan></text>
+                            <text x="49.05" y="7.28399" font-size="1.25">Site Predictor</text>
+                            <text x="49.05" y="23.98399" font-size="1.25">Weight</text>
+                            <text x="49.05" y="25.58399" font-size="1.25">Predictor</text>
+                            <text x="29.9" y="15.73399" font-size="1.25" transform="rotate(90 29.9 15.73399)">CA Layers</text>
+                            <text x="39" y="15.83399" font-size="1.25" transform="rotate(90 39 15.83399)">SA Layers</text>
+                            <text x="74.95" y="14.93399" font-size="1.25" transform="rotate(90 74.95 14.93399)">Surface Extraction</text>
+                            <text x="34.45" y="33.18399" font-size="1.5">PowerCAR Decoder</text>
+                            <text x="60.75" y="33.18399" font-size="1.5">Power Diagram</text>
+                            <text x="88.75" y="33.18399" font-size="1.5">Output Convexes</text>
+                        </g>
+                    </svg>
+                </div>
                 <figcaption id="method-overview-caption" class="content has-text-justified">
                     Our network takes a point cloud sampled from the shape and a set of sampled random sites.
                     A LitePT encoder maps the point cloud to shape tokens (keys and values), while the
